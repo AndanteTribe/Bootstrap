@@ -1,0 +1,51 @@
+name: unity-test
+on:
+  pull_request:
+    types: [labeled]
+  push:
+    branches: [main]
+    paths:
+      - src/**
+      - .github/workflows/unity-test.yml
+  workflow_dispatch: {}
+
+permissions: {}
+
+jobs:
+  test:
+    if: github.event_name != 'pull_request' || github.event.label.name == 'request-ci'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      checks: write
+    steps:
+      # ghasec-ignore: unpinned-action
+      - uses: AndanteTribe/Actions/actions/checkout@main # zizmor: ignore[unpinned-uses] organization-managed action reference is intentionally tracked on @main
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Unity Cache
+        # ghasec-ignore: unpinned-action
+        uses: AndanteTribe/Actions/actions/unity-cache@main # zizmor: ignore[unpinned-uses] organization-managed action reference is intentionally tracked on @main
+        with:
+          unity-project-path: src/Bootstrap.Unity
+      - name: Run Edit Mode and Play Mode tests
+        id: tests
+        # ghasec-ignore: unpinned-action
+        uses: AndanteTribe/Actions/actions/unity-test-runner@main # zizmor: ignore[unpinned-uses] organization-managed action reference is intentionally tracked on @main
+        env:
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+        with:
+          projectPath: src/Bootstrap.Unity
+          githubToken: ${{ secrets.GITHUB_TOKEN }}
+          unityVersion: auto
+          testMode: all
+      # ghasec-ignore: unpinned-action
+      - uses: AndanteTribe/Actions/actions/upload-artifact@main # zizmor: ignore[unpinned-uses] organization-managed action reference is intentionally tracked on @main
+        if: always() && steps.tests.outputs.artifactsPath != ''
+        with:
+          name: Test results
+          path: ${{ steps.tests.outputs.artifactsPath }}
+          retention-days: 2

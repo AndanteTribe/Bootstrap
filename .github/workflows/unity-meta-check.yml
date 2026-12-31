@@ -1,0 +1,31 @@
+name: unity-meta-check
+on:
+  pull_request:
+    types: [opened, synchronize]
+  push:
+    branches: [main]
+    paths:
+      - src/Bootstrap.Unity/Assets/**
+      - src/Bootstrap.Unity/Packages/**
+  workflow_dispatch: {}
+
+permissions: {}
+
+jobs:
+  meta-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout this repository
+        # ghasec-ignore: unpinned-action
+        uses: AndanteTribe/Actions/actions/checkout@main # zizmor: ignore[unpinned-uses] organization-managed action reference is intentionally tracked on @main
+        with:
+          submodules: false
+          lfs: true
+      - name: Unity meta files check
+        # ghasec-ignore: unpinned-action
+        uses: AndanteTribe/Actions/actions/unity-meta-check@main # zizmor: ignore[unpinned-uses] organization-managed action reference is intentionally tracked on @main
+        with:
+          target_path: src/Bootstrap.Unity
