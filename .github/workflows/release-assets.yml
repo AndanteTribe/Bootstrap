@@ -24,6 +24,7 @@ jobs:
         uses: AndanteTribe/Actions/actions/checkout@main # zizmor: ignore[unpinned-uses] organization-managed action reference is intentionally tracked on @main
         with:
           ref: refs/tags/${{ env.RELEASE_TAG }}
+
       - name: Build unitypackage
         # ghasec-ignore: unpinned-action
         uses: AndanteTribe/Actions/actions/build-unitypackage@main # zizmor: ignore[unpinned-uses] organization-managed action reference is intentionally tracked on @main
@@ -31,7 +32,9 @@ jobs:
           package-path: src/Bootstrap.Unity/Packages/jp.andantetribe.bootstrap
           root-path: src/Bootstrap.Unity
           output-path: dist/Bootstrap.${{ env.RELEASE_TAG }}.unitypackage
+
       - name: Upload unitypackage
+        shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
@@ -48,6 +51,7 @@ jobs:
         uses: AndanteTribe/Actions/actions/checkout@main # zizmor: ignore[unpinned-uses] organization-managed action reference is intentionally tracked on @main
         with:
           ref: refs/tags/${{ env.RELEASE_TAG }}
+
       - name: Sign and upload UPM package
         # ghasec-ignore: unpinned-action
         uses: AndanteTribe/Actions/actions/sign-upm-release@main # zizmor: ignore[unpinned-uses] organization-managed action reference is intentionally tracked on @main
