@@ -1,0 +1,18 @@
+{
+    "name": "Bootstrap.Editor",
+    "rootNamespace": "Bootstrap.Editor",
+    "references": [
+        "GUID:0acc523941302664db1f4e527237feb3",
+        "GUID:27619889b8ba8c24980f49ee34dbb44a"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.unity.test-framework",
+            "expression": "1.6.0",
+            "define": "ENABLE_TEST_FRAMEWORK"
+        }
+    ],
+    "includePlatforms": ["Editor"],
+    "overrideReferences": true,
+    "autoReferenced": false
+}

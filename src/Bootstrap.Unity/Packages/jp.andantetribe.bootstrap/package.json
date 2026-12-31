@@ -1,0 +1,15 @@
+{
+  "name": "jp.andantetribe.bootstrap",
+  "displayName": "Bootstrap",
+  "author": {
+    "name": "AndanteTribe",
+    "url": "https://github.com/AndanteTribe"
+  },
+  "version": "1.0.0",
+  "unity": "6000.3",
+  "description": "Starts Play Mode from the first enabled build scene or a project-specific scene.",
+  "license": "MIT",
+  "dependencies": {
+    "com.unity.modules.uielements": "1.0.0"
+  }
+}
